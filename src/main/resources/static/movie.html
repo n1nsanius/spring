@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/movie/css/style.css">
+    <style>
+        .comment-form {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+            min-height: 80px;
+        }
+        .comment-form button {
+            padding: 10px 20px;
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .comment-form button:hover {
+            background-color: #990000;
+        }
+        .delete-movie-btn {
+            margin: 20px;
+            padding: 10px 20px;
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .delete-movie-btn:hover {
+            background-color: #990000;
+        }
+        .comments {
+            margin: 15px 20px;
+            padding: 15px;
+            border-left: 3px solid #cc0000;
+            background-color: #f5f5f5;
+        }
+        .comment-username {
+            font-weight: bold;
+            color: #cc0000;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .comment-text {
+            padding: 10px 0;
+            word-break: break-word;
+            color: black;
+        }
+        .comment-actions {
+            margin-top: 10px;
+        }
+        .reply-btn {
+            padding: 5px 15px;
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        .reply-btn:hover {
+            background-color: #990000;
+        }
+        .reply-form {
+            margin: 10px 0 10px 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background-color: #fafafa;
+            display: none;
+        }
+        .reply-form.show {
+            display: block;
+        }
+        .reply-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+            min-height: 60px;
+        }
+        .reply-form button {
+            padding: 5px 15px;
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        .reply-form button:hover {
+            background-color: #990000;
+        }
+        .reply-form button.cancel {
+            background-color: #666;
+        }
+        .reply-form button.cancel:hover {
+            background-color: #333;
+        }
+        .replies {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+        .reply {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 2px solid #999;
+            background-color: #f9f9f9;
+        }
+        .reply-username {
+            font-weight: bold;
+            color: #666;
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+        .reply-text {
+            padding: 5px 0;
+            font-size: 13px;
+            word-break: break-word;
+            color: black;
+        }
+    </style>
+</head>
+<body style="background-image: url('/movie/image/background.jpg');">
+
+<br> <br> <br>
+<ul class="top_icon">
+    <li type="submit" class="header-navigation"> <a href="/main" style="color:#cc0000; font-size: 25px; font-weight: bold;">Home</a> </li>
+</ul>
+
+    
+    <div class="container">
+        
+        <div class="wrapper">
+
+            <div class="wrapper-col-1">
+                <img th:src="@{/movie/display/{id}(id=${movie.id})}" alt="Movie image" />
+            </div>
+            <!-- /.wrapper-col-1 -->
+
+            <div class="wrapper-col-2">
+                <h1 class="title" th:text="${movie.title}"></h1>
+                <h6 class="subtitle">12+</h6>
+                <p class="description" th:text="${movie.description}"></p>
+                
+                <div type="submit" class="mb-40">
+                    <a href="#movie" class="btn">Watch</a>
+                </div>
+                <!-- /.mb-40 -->
+
+                <!-- Delete button removed from movie page; managed via admin panel -->
+
+                <ul class="params mb-40">
+                    <li><span class="text-muted">Audio</span> Russian, English</li>
+                    <li><span class="text-muted">Subtitles</span> Russian, English</li>
+                    <li><span class="text-muted">Quality</span> <span><span class="tag">Full HD</span></span></li>
+                </ul>
+                
+                <h2>About</h2>
+
+                <ul class="params">
+                    <li><span class="text-muted">Release year</span> 2008</li>
+                    <li><span class="text-muted">Country</span> USA</li>
+                    <li><span class="text-muted">Genre</span> <span><a href="#">Action</a>, <a href="#">Adventure</a>, <a href="#">Comedy</a></span></li>
+                    <li><span class="text-muted">Director</span> Jon Favreau</li>
+                    <li><span class="text-muted">Time</span> <time class="text-muted">2h 6m</time></li>
+                </ul>
+            </div>
+            <!-- /.wrapper-col-2 -->
+
+            
+            
+        </div>
+        <!-- /.wrapper -->
+    </div>
+    <!-- /.container -->
+
+<div class="film" id="movie" style="text-align: center;">
+	<video width="900px" height="500px" controls="controls">
+		
+		<source src="/movie/videos/marvel.mp4"
+			type="video/mp4">
+	</video>
+</div>
+
+<h1 align="center">Comments</h1>
+
+<!-- Add Comment Form -->
+<div class="comment-form">
+    <h3>Add a Comment</h3>
+    <textarea id="commentText" placeholder="Write your comment here..."></textarea>
+    <input type="hidden" id="movieId" th:value="${movie.id}" />
+    <button onclick="addComment()" type="button">Submit Comment</button>
+</div>
+
+<!-- Comments Section -->
+<div style="margin-bottom: 200px; margin-top: 20px;">
+    <div th:if="${comments.size() > 0}" th:each="comment : ${comments}" class="comments" th:data-comment-id="${comment.id}">
+        <div class="comment-username" th:text="${comment.user != null ? comment.user.username : 'Anonymous'}"></div>
+        <div class="comment-text" th:text="${comment.text}"></div>
+        <div class="comment-actions">
+            <button class="reply-btn" th:onclick="|toggleReplyForm(this, ${comment.id})|">Reply</button>
+        </div>
+        
+        <!-- Reply Form -->
+        <div class="reply-form" th:id="|replyForm-${comment.id}|">
+            <textarea th:id="|replyText-${comment.id}|" placeholder="Write your reply here..."></textarea>
+            <button th:onclick="|addReply(${comment.id})|">Submit Reply</button>
+            <button class="cancel" th:onclick="|toggleReplyForm(this, ${comment.id})|">Cancel</button>
+        </div>
+
+        <!-- Replies -->
+        <div class="replies" th:if="${comment.replies != null && comment.replies.size() > 0}">
+            <div class="reply" th:each="reply : ${comment.replies}">
+                <div class="reply-username" th:text="${reply.user != null ? reply.user.username : 'Anonymous'}"></div>
+                <div class="reply-text" th:text="${reply.text}"></div>
+            </div>
+        </div>
+    </div>
+    <p th:if="${comments.size() == 0}" align="center" style="color: darkred">There are no comments yet</p>
+</div>
+
+<script>
+function addComment() {
+    const text = document.getElementById('commentText').value;
+    const movieId = document.getElementById('movieId').value;
+
+    if (!text.trim()) {
+        alert('Please enter a comment');
+        return;
+    }
+
+    fetch('/comment/add?movieId=' + movieId + '&text=' + encodeURIComponent(text), {
+        method: 'POST'
+    })
+    .then(response => {
+        if (response.ok) {
+            document.getElementById('commentText').value = '';
+            alert('Comment added successfully!');
+            location.reload();
+        } else {
+            alert('Error adding comment');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error adding comment');
+    });
+}
+
+function toggleReplyForm(btn, commentId) {
+    const replyForm = document.getElementById('replyForm-' + commentId);
+    replyForm.classList.toggle('show');
+}
+
+function addReply(commentId) {
+    const text = document.getElementById('replyText-' + commentId).value;
+    
+    if (!text.trim()) {
+        alert('Please enter a reply');
+        return;
+    }
+
+    fetch('/comment/reply?parentCommentId=' + commentId + '&text=' + encodeURIComponent(text), {
+        method: 'POST'
+    })
+    .then(response => {
+        if (response.ok) {
+            alert('Reply added successfully!');
+            location.reload();
+        } else {
+            alert('Error adding reply');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error adding reply');
+    });
+}
+
+function deleteMovie() {
+    const movieId = document.getElementById('movieId').value;
+
+    if (!confirm('Are you sure you want to delete this movie?')) {
+        return;
+    }
+
+    fetch('/movie/delete/' + movieId, {
+        method: 'POST'
+    })
+    .then(response => {
+        if (response.ok) {
+            alert('Movie deleted successfully!');
+            window.location.href = '/main';
+        } else {
+            alert('Error deleting movie');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error deleting movie');
+    });
+}
+</script>
+
+</body>
+</html>
